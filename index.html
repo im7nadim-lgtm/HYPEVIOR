@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPEVIOR</title>
+<meta name="description" content="HYPEVIOR clothing. Sharp cuts, clean lines.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --white:#fff; --red:#c41519; --grey:#f2f2f2; --mid:#6b6b6b;
+  --display:"Unbounded","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--black);background:var(--white);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:2px solid var(--black)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:.02em}
+.brand img{height:48px;width:auto}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--red)}
+.cart{background:var(--black);color:var(--white);border:0;font:inherit;font-weight:500;padding:10px 18px;cursor:pointer}
+.cart:hover{background:var(--red)}
+.menu-btn{display:none;background:none;border:2px solid var(--black);font:inherit;padding:6px 12px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;min-height:78vh;padding-top:48px;padding-bottom:48px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.03em}
+.hero h1 em{font-weight:500;font-style:normal}
+.hero p{max-width:30em;margin:24px 0 32px;color:var(--mid);font-size:1.1rem}
+.btn{display:inline-block;background:var(--black);color:var(--white);padding:15px 34px;font-weight:500;border:0;font-size:1rem;cursor:pointer;font-family:var(--body)}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:none;color:var(--black);border:2px solid var(--black);margin-left:12px}
+.btn.ghost:hover{background:var(--black);color:var(--white)}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art img{width:min(100%,460px);position:relative;z-index:1}
+.hero-art::before{content:"";position:absolute;right:-12%;top:-20%;width:46%;height:140%;background:var(--red);transform:skewX(-24deg);opacity:.95}
+
+/* sections */
+section{padding:96px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;letter-spacing:-.02em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;border-bottom:2px solid var(--black);padding-bottom:20px}
+.head p{color:var(--mid)}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card .pic{aspect-ratio:3/4;display:grid;place-items:center;background:var(--grey)}
+.card .pic svg{width:46%;height:auto}
+.card.dark .pic{background:var(--black);color:var(--white)}
+.card.red .pic{background:var(--red);color:var(--white)}
+.card h3{font-family:var(--display);font-weight:500;font-size:1rem;margin-top:14px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.price{font-weight:500}
+.add{background:none;border:2px solid var(--black);font:inherit;font-weight:500;padding:6px 14px;cursor:pointer}
+.add:hover,.add.done{background:var(--black);color:var(--white)}
+
+/* statement band */
+.band{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:8%;top:-10%;width:90px;height:120%;background:var(--red);transform:skewX(-24deg)}
+.band h2{max-width:14em;position:relative;z-index:1}
+.band h2 em{font-weight:500;font-style:normal}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about p{color:var(--mid);margin-bottom:18px;max-width:34em}
+.facts{list-style:none;border-top:2px solid var(--black)}
+.facts li{padding:20px 0;border-bottom:1px solid #ccc;display:flex;justify-content:space-between;gap:24px}
+.facts strong{font-family:var(--display);font-size:.95rem}
+
+
+footer{background:var(--black);color:var(--white);padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:56px;filter:invert(1)}
+footer ul{display:flex;gap:24px;list-style:none}
+footer a:hover{color:var(--red)}
+
+@media (max-width:900px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .hero{text-align:left}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .menu-btn{display:block}
+  nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);border-bottom:2px solid var(--black);padding:16px 24px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:14px}
+  .band::after{display:none}
+  .head{flex-direction:column;align-items:start}
+  section{padding:64px 0}
+}
+@media (max-width:480px){.brand{font-size:.85rem;gap:8px}.brand img{height:38px}.cart{padding:8px 12px}.grid{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="HYPEVIOR home"><img src="logo.png" alt="">HYPEVIOR</a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="cart" id="cart" aria-label="Cart">Cart (<span id="count">0</span>)</button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Hung right.<br><em>Worn sharper.</em></h1>
+        <p>HYPEVIOR makes clean, well-cut clothes in black, white and one hard line of red. Built to look good on the hanger and better on you.</p>
+        <a href="#shop" class="btn">Shop the collection</a>
+        <a href="#about" class="btn ghost">Our story</a>
+      </div>
+      <div class="hero-art"><img src="logo.png" alt="HYPEVIOR logo: a clothes hanger resting on the letters H and V"></div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="head">
+        <h2>The collection</h2>
+        <p>First drop. Limited sizes.</p>
+      </div>
+      <div class="grid" id="products"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Every piece starts with a clean line, <em>and one cut of red.</em></h2>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>Made for people who dress on purpose</h2>
+        <br>
+        <p>HYPEVIOR started with a simple idea: clothes should hold their shape, from the hanger to the street. Our logo says it plainly. The hanger sits on the letters, and the red slash is the cut that makes the fit.</p>
+        <p>Replace this text with your own story: who you are, where you make your clothes, and why you started.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Fabric</strong><span>Heavyweight cotton, replace me</span></li>
+        <li><strong>Fit</strong><span>Tailored, true to size</span></li>
+        <li><strong>Shipping</strong><span>Worldwide, 5–10 days</span></li>
+        <li><strong>Returns</strong><span>14 days, unworn</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="HYPEVIOR">
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <small>© 2026 HYPEVIOR</small>
+  </div>
+</footer>
+
+<script>
+/* ADD YOUR PRODUCTS HERE.
+   One line per product: name, price, and img (the photo file inside the "photos" folder).
+   Leave img:"" to show a placeholder hanger until you have a photo.
+   To add a product, copy a line and change it. To remove one, delete its line. */
+const products=[
+  {name:"Classic black tee", price:"$35", img:""},
+  {name:"White oxford shirt", price:"$60", img:""},
+  {name:"Red-cut hoodie", price:"$75", img:"", tone:"red"},
+  {name:"Black overshirt", price:"$85", img:"", tone:"dark"}
+  /* Example with a photo:
+  {name:"Cargo pants", price:"$70", img:"photos/cargo-pants.jpg"},
+  */
+];
+const hanger='<svg viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 8c8-6 20 0 16 10-3 7-16 6-16 16"/><path d="M50 34 6 58h88z"/></svg>';
+const grid=document.getElementById("products");
+grid.innerHTML=products.map((p,i)=>`
+  <article class="card ${p.tone||""}">
+    <div class="pic">${p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:hanger}</div>
+    <h3>${p.name}</h3>
+    <div class="row"><span class="price">${p.price}</span><button class="add" data-i="${i}">Add to cart</button></div>
+  </article>`).join("");
+
+let n=0;const count=document.getElementById("count");
+grid.addEventListener("click",e=>{
+  const b=e.target.closest(".add");if(!b)return;
+  count.textContent=++n;b.textContent="Added";b.classList.add("done");
+  setTimeout(()=>{b.textContent="Add to cart";b.classList.remove("done")},1200);
+});
+
+const nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
+mb.addEventListener("click",()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
+
+</script>
+</body>
+</html>
